@@ -1,18 +1,721 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>
-    body{
-      background-color: #ffe5f1; 
-      color: #fdaaaa; 
-      font-size: 48px;
-      }
-  </style>
-  <meta charset="utf-8">
-  <title> Sarah Leonard  — Games Development </title>
-</head>   
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Game Development Portfolio</title>
+
+<style>
+
+/* COLOUR PALETTE */
+
+:root {
+  --cream: #F9F7EF;
+  --green: #A8C9A5;
+  --dark-green: #315A45;
+  --pale-green: #EAF1E6;
+  --pink: #F3C1D0;
+  --dark-pink: #CE819E;
+  --gold: #DDBD75;
+  --muted: #687968;
+  --white: #FFFFFF;
+}
+
+/* GENERAL SETTINGS */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark-green);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(249,247,239,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #DCE9DA;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--dark-pink);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  color: var(--dark-pink);
+}
+
+/* HOME PAGE */
+
+.hero {
+  min-height: 570px;
+  padding: 110px 8%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    120deg,
+    #DCE9DA,
+    #F3DCE3,
+    #F3E6C9
+  );
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.eyebrow {
+  color: #A47737;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 85px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: var(--dark-pink);
+}
+
+.hero p {
+  color: #536A58;
+  max-width: 600px;
+  margin: 25px 0;
+  font-size: 17px;
+}
+
+/* BUTTONS */
+
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: var(--dark-green);
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.button:hover {
+  background: var(--pink);
+  transform: translateY(-3px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 8%;
+  scroll-margin-top: 85px;
+}
+
+.section-label {
+  color: #A47737;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 650px;
+  margin-bottom: 38px;
+}
+
+/* ABOUT ME */
+
+.about {
+  background: var(--pale-green);
+}
+
+.about-content {
+  max-width: 850px;
+}
+
+.about-content p {
+  color: #536A58;
+  margin: 15px 0;
+}
+
+/* PROJECTS */
+
+.projects {
+  background: var(--cream);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  );
+  gap: 25px;
+}
+
+.project-card {
+  background: var(--white);
+  border: 1px solid #E2E9DC;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.25s;
+  box-shadow: 0 5px 18px #315A450D;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background: var(--pale-green);
+}
+
+.project-info {
+  padding: 22px;
+}
+
+.project-info h3 {
+  margin-bottom: 8px;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 5px 11px;
+  background: #F8E4EB;
+  color: #A45F7C;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* SKILLS */
+
+.skills {
+  background: var(--pale-green);
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(190px, 1fr)
+  );
+  gap: 15px;
+}
+
+.skill-card {
+  padding: 22px;
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid #DCE9DA;
+  transition: 0.2s;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+}
+
+.skill-card h3 {
+  color: #A47737;
+  margin-bottom: 7px;
+  font-size: 17px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* FUTURE GOALS */
+
+.goals {
+  background: var(--cream);
+}
+
+.goals-box {
+  background: linear-gradient(
+    120deg,
+    #F3DCE3,
+    #E8D9B7
+  );
+  padding: 35px;
+  border-radius: 14px;
+  border-left: 4px solid var(--gold);
+  max-width: 850px;
+}
+
+.goals-box p {
+  color: #685A4B;
+  margin-top: 12px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--pale-green);
+  text-align: center;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 15px auto 25px;
+  max-width: 550px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #EAF1E6;
+  background: var(--dark-green);
+  font-size: 12px;
+}
+
+/* MOBILE FRIENDLY DESIGN */
+
+@media(max-width: 650px) {
+
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 75px 7%;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  section {
+    padding: 65px 7%;
+  }
+
+  .section-title {
+    font-size: 29px;
+  }
+
+}
+
+</style>
+</head>
+
 <body>
-  <h1>Sarah Leonard</h1>
-  <p>Games Development student at Belfast Met. Portfolio going up shortly.</p>
+
+<!-- NAVIGATION -->
+
+<header>
+
+  <div class="logo">
+    GAME<span>✿</span>DEV
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#goals">Goals</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      WELCOME TO MY PORTFOLIO ✦
+    </div>
+
+    <h1>
+      CREATING WORLDS.<br>
+      <span>BUILDING IDEAS.</span>
+    </h1>
+
+    <p>
+      Welcome to my game development portfolio.
+      Explore my creative work, character designs,
+      digital artwork and projects as I develop
+      my skills in the gaming industry.
+    </p>
+
+    <a href="#projects" class="button">
+      EXPLORE MY WORK →
+    </a>
+
+  </div>
+
+</div>
+
+<!-- ABOUT ME -->
+
+<section class="about" id="about">
+
+  <div class="about-content">
+
+    <div class="section-label">
+      01 / INTRODUCTION
+    </div>
+
+    <h2 class="section-title">
+      About Me ✿
+    </h2>
+
+    <p>
+      Hello and welcome to my portfolio!
+      I am a student with an interest in game
+      development, character design and digital art.
+    </p>
+
+    <p>
+      I enjoy learning how video games are created,
+      from designing characters and environments
+      to developing ideas and exploring different
+      art styles.
+    </p>
+
+    <p>
+      This website showcases my work, the skills
+      I am learning and my progress towards a
+      future career in the gaming industry.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+  <div class="section-label">
+    02 / MY CREATIVE WORK
+  </div>
+
+  <h2 class="section-title">
+    Projects & Artwork ✧
+  </h2>
+
+  <p class="section-description">
+    A collection of my creative work, experiments
+    and game development projects.
+  </p>
+
+  <div class="project-grid">
+
+    <article class="project-card">
+
+      <img src="images/character-design.jpg"
+           alt="Character design artwork">
+
+      <div class="project-info">
+        <h3>Character Design</h3>
+        <p>
+          Original character ideas, sketches and designs.
+        </p>
+        <span class="tag">CHARACTER ART</span>
+      </div>
+
+    </article>
+
+    <article class="project-card">
+
+      <img src="images/game-concept.jpg"
+           alt="Game concept artwork">
+
+      <div class="project-info">
+        <h3>Game Concepts</h3>
+        <p>
+          Creative ideas and concepts for possible games.
+        </p>
+        <span class="tag">GAME DESIGN</span>
+      </div>
+
+    </article>
+
+    <article class="project-card">
+
+      <img src="images/digital-art.jpg"
+           alt="Digital artwork">
+
+      <div class="project-info">
+        <h3>Digital Artwork</h3>
+        <p>
+          Digital illustrations and creative experiments.
+        </p>
+        <span class="tag">DIGITAL ART</span>
+      </div>
+
+    </article>
+
+    <article class="project-card">
+
+      <img src="images/3d-model.jpg"
+           alt="3D model artwork">
+
+      <div class="project-info">
+        <h3>3D Modelling</h3>
+        <p>
+          Three-dimensional models and character experiments.
+        </p>
+        <span class="tag">3D DEVELOPMENT</span>
+      </div>
+
+    </article>
+
+    <article class="project-card">
+
+      <img src="images/environment.jpg"
+           alt="Game environment artwork">
+
+      <div class="project-info">
+        <h3>Environment Design</h3>
+        <p>
+          Ideas for interesting and imaginative game worlds.
+        </p>
+        <span class="tag">ENVIRONMENT ART</span>
+      </div>
+
+    </article>
+
+    <article class="project-card">
+
+      <img src="images/sketches.jpg"
+           alt="Drawing sketches">
+
+      <div class="project-info">
+        <h3>Sketchbook</h3>
+        <p>
+          Early drawings, experiments and development work.
+        </p>
+        <span class="tag">DEVELOPMENT</span>
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills" id="skills">
+
+  <div class="section-label">
+    03 / WHAT I DO
+  </div>
+
+  <h2 class="section-title">
+    Skills & Interests
+  </h2>
+
+  <p class="section-description">
+    Areas of game development I am interested in
+    and currently working to improve.
+  </p>
+
+  <div class="skill-grid">
+
+    <div class="skill-card">
+      <h3>✦ Character Design</h3>
+      <p>
+        Creating characters with their own styles
+        and personalities.
+      </p>
+    </div>
+
+    <div class="skill-card">
+      <h3>✦ Digital Art</h3>
+      <p>
+        Drawing, illustration and experimenting
+        with colour.
+      </p>
+    </div>
+
+    <div class="skill-card">
+      <h3>✦ Game Design</h3>
+      <p>
+        Developing ideas and thinking about gameplay.
+      </p>
+    </div>
+
+    <div class="skill-card">
+      <h3>✦ 3D Modelling</h3>
+      <p>
+        Learning about 3D shapes, models
+        and environments.
+      </p>
+    </div>
+
+    <div class="skill-card">
+      <h3>✦ Creativity</h3>
+      <p>
+        Coming up with new ideas and solving
+        creative problems.
+      </p>
+    </div>
+
+    <div class="skill-card">
+      <h3>✦ Game Development</h3>
+      <p>
+        Exploring how games are planned,
+        designed and created.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FUTURE GOALS -->
+
+<section class="goals" id="goals">
+
+  <div class="section-label">
+    04 / THE FUTURE
+  </div>
+
+  <h2 class="section-title">
+    My Goals ✧
+  </h2>
+
+  <div class="goals-box">
+
+    <h3>
+      Turning Creativity Into A Career
+    </h3>
+
+    <p>
+      My goal is to develop my skills and gain
+      experience in the video game industry.
+      I would like to learn more about character
+      creation, game design and 3D development.
+    </p>
+
+    <p>
+      I hope to continue building my portfolio,
+      working on new projects and improving
+      my abilities as I work towards a career
+      in game development.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <div class="section-label">
+    05 / GET IN TOUCH
+  </div>
+
+  <h2 class="section-title">
+    Let's Connect! ♡
+  </h2>
+
+  <p>
+    Thank you for visiting my portfolio and
+    taking the time to look through my work.
+    I look forward to developing more projects
+    and sharing my progress.
+  </p>
+
+  <a class="button"
+     href="mailto:YOUR-EMAIL@example.com">
+    CONTACT ME →
+  </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>
+    GAME ✿ DEV — MY GAME DEVELOPMENT PORTFOLIO
+  </p>
+
+  <p>
+    Designed and created by me ✦ 2026
+  </p>
+
+</footer>
+
 </body>
 </html>
+
